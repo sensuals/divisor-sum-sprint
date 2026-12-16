@@ -19,15 +19,22 @@ PRIMORIAL = 1
 for _p in SMALL:
     PRIMORIAL *= _p
 
-# Deterministic Miller-Rabin bases for every integer below 2**64.
+# Deterministic Miller-Rabin bases: the seven-base set decides every
+# integer below 2**64; smaller ranges need fewer bases.
 BASES = (2, 325, 9375, 28178, 450775, 9780504, 1795265022)
 
 
 def is_prime(n):
+    if n < 3215031751:
+        bases = (2, 3, 5, 7)
+    elif n < 2152302898747:
+        bases = (2, 3, 5, 7, 11)
+    else:
+        bases = BASES
     d = n - 1
     s = (d & -d).bit_length() - 1
     d >>= s
-    for a in BASES:
+    for a in bases:
         x = pow(a, d, n)
         if x == 1 or x == n - 1:
             continue
