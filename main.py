@@ -157,11 +157,13 @@ def sigma(n):
 
 
 def main():
-    if os.path.isdir("/input"):
-        name = os.listdir("/input")[0]
-        with open("/input/" + name, "rb") as fh:
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    if os.path.isdir(in_dir):
+        name = os.listdir(in_dir)[0]
+        with open(os.path.join(in_dir, name), "rb") as fh:
             data = fh.read().split()
-        out_path = "/output/" + name.rsplit(".", 1)[0] + ".out"
+        out_path = os.path.join(out_dir, name.rsplit(".", 1)[0] + ".out")
     else:
         data = sys.stdin.buffer.read().split()
         out_path = None
